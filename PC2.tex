@@ -1,0 +1,680 @@
+% Fuente del proyecto: :contentReference[oaicite:0]{index=0}
+% Documento base: PERMUTATIONS.pdf
+
+\documentclass{beamer}
+\usetheme{Madrid}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,babel}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{upquote}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{mwe} % para example-image*
+
+% -------------------------
+% Metadatos (placeholders)
+% -------------------------
+\titlegraphic { 
+\begin{tikzpicture}[overlay,remember picture]
+    \node[left=0.3cm] at (current page.333){
+        \includegraphics[width=3cm]{imagenes/logo UNI.jpg}
+    };
+\end{tikzpicture}
+}
+
+\title[PERMUTACIONES]{Permutaciones}
+\author[Delgado R. \and Mori M. \and XXXXX D.]{Delgado Romero, Gustavo \inst{1} \and Mori Malca, Jean\inst{2} \and XXX XXX, Daniel\inst{3}}
+\institute[UNI-FC]{
+  \inst{}%
+  Facultad de Ciencias\\Escuela profesional de Ciencias de la computación\\
+  Universidad Nacional de Ingeniería
+}
+
+\date{\today}
+
+% Índice al iniciar cada sección (no cuenta para el tope de diapositivas de contenido)
+\AtBeginSection[]{
+\begin{frame}
+ \tableofcontents[currentsection,
+  sectionstyle=show/shaded,
+  subsectionstyle=show/show/hide,
+  subsubsectionstyle=hide]
+\end{frame}
+}
+
+\begin{document}
+
+% -------------------- Portada --------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+
+
+% =========================================================
+\section{Motivación y conceptos base}
+% =========================================================
+
+\begin{frame}{Contexto y objetivos}
+\small
+\begin{itemize}
+  \item Una \textbf{permutación} modela el \textbf{orden relativo} de $N$ elementos: base natural para analizar algoritmos combinatoriales y de ordenamiento.
+  \item El capítulo conecta \textbf{propiedades de permutaciones} con el \textbf{costo promedio} de algoritmos:
+  \begin{itemize}
+    \item Insertion sort $\leftrightarrow$ \textbf{inversiones}.
+    \item Selection sort $\leftrightarrow$ \textbf{mínimos de izquierda a derecha} (records).
+    \item Bubble sort $\leftrightarrow$ \textbf{máximo en tabla de inversiones}.
+    \item Shellsort $\leftrightarrow$ \textbf{permutaciones $h$-ordenadas}.
+  \end{itemize}
+  \item Herramientas principales: \textbf{funciones generadoras} (EGF/BGF) y \textbf{funciones generadoras acumulativas} (CGF) para promedios.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Notación y propiedades básicas}
+\small
+Sea $p = p_1p_2\cdots p_N$ una permutación de $\{1,\dots,N\}$.
+\begin{description}
+  \item[Inversión] Par $i<j$ con $p_i>p_j$. Se denota $\mathrm{inv}(p)$.
+  \item[Tabla de inversiones] $q_j=\#\{i<j: p_i>p_j\}$, con $0\le q_j<j$.
+  \item[Mínimo izq.-der.] $i$ es mínimo si $p_i< p_j$ para todo $j<i$. Se denota $\mathrm{lrm}(p)$.
+  \item[Ciclos] Descomposición funcional: $p_{i_1}=i_2,\dots,p_{i_t}=i_1$.
+  \item[Subidas/caídas y corridas] Subida si $p_i<p_{i+1}$; caída si $p_i>p_{i+1}$; \textbf{corrida} = subsecuencia creciente contigua maximal.
+  \item[Subsecuencia creciente] Índices $i_1<\cdots<i_k$ con $p_{i_1}<\cdots<p_{i_k}$.
+\end{description}
+\end{frame}
+
+% =========================================================
+\section{Ejemplo y representaciones}
+% =========================================================
+
+\begin{frame}{Ejemplo ilustrativo (perm. muestra)}
+\small
+Permutación de ejemplo (en el capítulo):
+\[
+p = (9,14,4,1,12,2,10,13,5,6,11,3,8,15,7).
+\]
+Resumen de métricas reportadas:
+\begin{itemize}
+  \item Inversiones: $\mathrm{inv}(p)=49$.
+  \item Mínimos izq.-der.: 3 (en posiciones 1, 3 y 4).
+  \item Ciclos: $(1\,9\,5\,12\,3\,4)$, $(2\,14\,15\,7\,10\,6)$, $(8\,13)$, $(11)$.
+  \item Subidas/caídas: 8 subidas y 6 caídas $\Rightarrow$ 7 corridas.
+  \item Subsecuencias crecientes (totales, incluyendo la vacía): 188.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ciclos, inversa y correspondencia de Foata}
+\small
+\begin{itemize}
+  \item \textbf{Inversa} $p^{-1}=q$ tal que $q_{p_i}=i$.
+  \item \textbf{Involución}: $p=p^{-1}$ $\Leftrightarrow$ todos los ciclos tienen longitud 1 o 2.
+  \item \textbf{Correspondencia de Foata} (forma canónica de ciclos):
+  \begin{itemize}
+    \item Se escribe cada ciclo iniciando por su mínimo (líder).
+    \item Se ordenan ciclos por líderes en orden decreciente.
+    \item En esa forma, cada \textbf{nuevo mínimo izq.-der.} marca el inicio de un ciclo.
+  \end{itemize}
+  \item Consecuencia clave: \textbf{número de ciclos} y \textbf{número de mínimos izq.-der.} tienen la \textbf{misma distribución}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Tabla de inversiones: representación y reconstrucción}
+\small
+\begin{block}{Hecho fundamental}
+La correspondencia
+\[
+p \longleftrightarrow (q_1,\dots,q_N)\quad \text{con}\quad 0\le q_j<j
+\]
+es biyectiva. Para análisis promedio, una permutación aleatoria equivale a elegir
+cada $q_j$ uniformemente en $\{0,1,\dots,j-1\}$, de forma independiente.
+\end{block}
+
+\begin{block}{Algoritmo seguro: reconstruir $p$ desde $(q_1,\dots,q_N)$}
+\small
+\textbf{Idea:} construir de derecha a izquierda eligiendo el elemento ``$q_i$-ésimo mayor'' disponible.
+\begin{enumerate}
+  \item Inicializar el conjunto $S\leftarrow\{1,2,\dots,N\}$.
+  \item Para $i=N,N-1,\dots,1$:
+  \begin{enumerate}
+    \item Sea $x$ el \textbf{$(q_i+1)$-ésimo mayor} elemento de $S$.
+    \item Asignar $p_i \leftarrow x$ y eliminar $x$ de $S$.
+  \end{enumerate}
+  \item Devolver $p=(p_1,\dots,p_N)$.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Representación en retícula e inversión}
+\small
+\begin{figure}
+  \centering
+  % Figura 7.3, §7.3, pág. 16 del PDF — retícula (permutación e inversa) y celdas marcadas para inversiones.
+  \includegraphics[width=0.72\textwidth]{imagenes/7.3.1.png}
+  \caption{Representación en retícula: un punto por columna $i$ en la fila $p_i$; la inversa es la traspuesta. Las inversiones corresponden a pares ``abajo y a la derecha''.}
+\end{figure}
+
+\small
+\begin{itemize}
+  \item La figura hace evidente que $\mathrm{inv}(p)=\mathrm{inv}(p^{-1})$ (simetría por trasposición).
+  \item Las inversiones se interpretan como \textbf{pares de puntos} con orden invertido.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Árboles asociados: BST y Heap-Ordered Trees (HOT)}
+\small
+\begin{figure}
+  \centering
+  % Figuras 7.4 y 7.5, §7.3, págs. 17--18 del PDF — correspondencia de una permutación con BST y con HOT.
+  \includegraphics[width=0.46\textwidth]{imagenes/7.3.2.png}\hfill
+  \includegraphics[width=0.46\textwidth]{imagenes/7.3.3.png}
+  \caption{Correspondencias estructurales: (izq.) BST inducido por inserción secuencial de claves; (der.) HOT inducido por la retícula (codifica una permutación de forma única).}
+\end{figure}
+
+\small
+\begin{itemize}
+  \item \textbf{BST}: muchas permutaciones pueden producir la misma forma (Catalan $\ll N!$).
+  \item \textbf{HOT}: codifica una permutación de forma \textbf{única}; útil para colas de prioridad.
+\end{itemize}
+\end{frame}
+
+% =========================================================
+\section{Enumeración con funciones generadoras (EGF)}
+% =========================================================
+
+\begin{frame}[allowframebreaks]{EGF para permutaciones y restricciones por ciclos}
+\small
+\begin{itemize}
+  \item EGF de todas las permutaciones:
+  \[
+    P(z)=\sum_{N\ge 0} \frac{N!}{N!}z^N=\frac{1}{1-z}.
+  \]
+  \item Vía método simbólico: una permutación es un \textbf{conjunto de ciclos}.
+  \[
+    P(z)=\exp\!\left(\sum_{k\ge 1}\frac{z^k}{k}\right)=\frac{1}{1-z}.
+  \]
+  \item Restringir longitudes de ciclo equivale a truncar/modificar la suma:
+  \[
+    P_{\le M}(z)=\exp\!\left(z+\frac{z^2}{2}+\cdots+\frac{z^M}{M}\right).
+  \]
+\end{itemize}
+
+\begin{block}{Resumen de EGFs típicos}
+\small
+\begin{itemize}
+  \item Derangements: $\displaystyle D(z)=\frac{e^{-z}}{1-z}$.
+  \item Involuciones: $\displaystyle I(z)=e^{z+z^2/2}$.
+  \item Ciclos solo de longitud $k$: $\displaystyle \exp(z^k/k)$.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Desarreglo y cota inferior de longitudes de ciclo}
+\small
+\begin{block}{Permutaciones sin ciclos de longitud $\le M$}
+\[
+P_{>M}(z)=\frac{1}{1-z}\exp\!\left(-z-\frac{z^2}{2}-\cdots-\frac{z^M}{M}\right).
+\]
+\end{block}
+
+\begin{itemize}
+  \item Probabilidad asintótica:
+  \[
+  \Pr\{\text{no ciclos de longitud }\le M\}\sim e^{-H_M},
+  \quad H_M=\sum_{i=1}^M \frac{1}{i}.
+  \]
+  \item Caso clásico (derangements, $M=1$):
+  \[
+  \Pr\{\text{derangement}\} \sim \frac{1}{e}\approx 0.367879.
+  \]
+\end{itemize}
+\break
+
+\begin{alertblock}{Interpretación}
+Restringir ciclos corta ``puntos fijos'' (ciclos de longitud 1) y, en general, controla la estructura global de la permutación.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Involuciones y cota superior de longitudes de ciclo}
+\small
+\begin{block}{Caracterización}
+Una involución $\Leftrightarrow$ todos los ciclos tienen longitud 1 o 2.
+\end{block}
+
+\begin{block}{EGF y conteo exacto}
+\[
+I(z)=e^{z+z^2/2},
+\qquad
+\#\{\text{involuciones de tamaño }N\}
+=
+\sum_{0\le k\le N/2}\frac{N!}{(N-2k)!\,2^k\,k!}.
+\]
+\end{block}
+
+\begin{itemize}
+  \item Recurrencia útil para cómputo:
+  \[
+  b_{N+1}=b_N+N\,b_{N-1},\quad b_0=b_1=1.
+  \]
+  \item Crecimiento asintótico (idea): dominan términos con $k\approx (N-\sqrt{N})/2$.
+\end{itemize}
+\end{frame}
+
+% =========================================================
+\section{Parámetros promedio con CGFs/BGFs}
+% =========================================================
+
+\begin{frame}{Metodología CGF (promedios en permutaciones)}
+\small
+\begin{block}{CGF exponencial}
+Para un costo $\mathrm{cost}(p)$:
+\[
+B(z)=\sum_{p}\mathrm{cost}(p)\frac{z^{|p|}}{|p|!}.
+\]
+En permutaciones, $|p|!=\#\{\text{permutaciones de tamaño }|p|\}$, por lo que
+\[
+[z^N]B(z)=\mathbb{E}[\mathrm{cost}]\ \text{en tamaño }N.
+\]
+\end{block}
+
+\begin{block}{Esquema}
+\begin{enumerate}
+  \item Definir el parámetro (inversiones, corridas, picos, etc.).
+  \item Usar una construcción (insertar el mayor, insertar al final, etc.) para relacionar tamaños $N$ y $N+1$.
+  \item Derivar una ecuación (a menudo diferencial) para $B(z)$.
+  \item Resolver y extraer coeficientes.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Corridas (runs) y números Eulerianos}
+\small
+\begin{itemize}
+  \item Se define $A(z)=\sum_p \mathrm{runs}(p)\, z^{|p|}/|p|!$.
+  \item Usando la inserción del \textbf{mayor} en todas las posiciones, se obtiene:
+  \[
+  A(z)=\frac{1}{2(1-z)^2}-\frac{1}{2}
+  \quad\Rightarrow\quad
+  \mathbb{E}[\mathrm{runs}]=\frac{N+1}{2}.
+  \]
+  \item Distribución completa: números Eulerianos $A_{N,k}$ (permutaciones con $k$ corridas),
+  con BGF exponencial:
+  \[
+  A(z,u)=\sum_{N,k}A_{N,k}\frac{z^N}{N!}u^k=\frac{1-u}{1-u\,e^{z(1-u)}}.
+  \]
+\end{itemize}
+
+\begin{block}{Recurrencia (forma operativa)}
+\[
+A_{N,k}=(N-k+1)A_{N-1,k-1}+kA_{N-1,k}.
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Subsecuencias crecientes: EGF y asintótica}
+\small
+Sea $S_N$ el \textbf{promedio} de subsecuencias crecientes (incluyendo la vacía) en tamaño $N$.
+\begin{block}{EGF (promedio)}
+\[
+S(z)=\sum_{N\ge 0} S_N z^N
+=\frac{1}{1-z}\exp\!\left(\frac{z}{1-z}\right).
+\]
+\end{block}
+
+\begin{block}{Fórmula exacta y crecimiento}
+\[
+S_N=\sum_{k=0}^{N}\binom{N}{k}\frac{1}{k!},
+\qquad
+S_N \sim C\,\frac{e^{2\sqrt{N}}}{N^{1/4}}
+\ \ (\text{para una constante }C>0).
+\]
+\end{block}
+
+\small
+\begin{itemize}
+  \item Idea de Laplace: el término dominante ocurre cerca de $k\approx \sqrt{N}$.
+  \item Es un ejemplo de parámetro \textbf{subexponencial} (mucho menor que $2^N$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Propiedades locales vía HOT/BST: picos, valles y nodos}
+\small
+En una permutación aleatoria de tamaño $N$:
+\[
+\mathbb{E}[\#\text{valles}]=\frac{N-2}{3},\quad
+\mathbb{E}[\#\text{picos}]=\frac{N-2}{3},
+\]
+\[
+\mathbb{E}[\#\text{dobles subidas}]=\frac{N+1}{6},\quad
+\mathbb{E}[\#\text{dobles caídas}]=\frac{N+1}{6}.
+\]
+
+\begin{block}{Lectura estructural en HOT/BST}
+\small
+\begin{itemize}
+  \item Nodos binarios $\leftrightarrow$ valles (y, por simetría, picos).
+  \item Hojas y nodos unarios controlan la ``granularidad'' local del zig-zag de la permutación.
+  \item Consecuencia práctica: promedios simples para estadísticas locales sin enumerar $N!$ casos.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% =========================================================
+\section{Algoritmos y análisis (promedio)}
+% =========================================================
+
+\begin{frame}{Insertion sort $\leftrightarrow$ inversiones}
+\small
+\begin{block}{Idea clave}
+En insertion sort, el número total de intercambios (moves adyacentes) es exactamente $\mathrm{inv}(p)$.
+\end{block}
+
+\begin{block}{Distribución de inversiones (PGF)}
+El conteo de permutaciones con $k$ inversiones es el coeficiente:
+\[
+[u^k]\prod_{j=1}^{N}\left(1+u+\cdots+u^{j-1}\right).
+\]
+\end{block}
+
+\begin{itemize}
+  \item Promedio:
+  \[
+  \mathbb{E}[\mathrm{inv}(p)]=\frac{N(N-1)}{4}.
+  \]
+  \item Complejidad promedio (comparaciones/movimientos):
+  \[
+  \Theta(N^2)\quad \text{con término líder } \approx \frac{N^2}{4}.
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Selection sort $\leftrightarrow$ mínimos izq.-der.}
+\small
+\begin{block}{Primer barrido: ``encontrar el mínimo''}
+El número de actualizaciones del mínimo en un escaneo izq.-der. es $\mathrm{lrm}(p)$.
+\end{block}
+
+\begin{itemize}
+  \item Promedio:
+  \[
+  \mathbb{E}[\mathrm{lrm}(p)]=H_N\sim \ln N.
+  \]
+  \item En selection sort completo, el total esperado de ``updates'' del mínimo:
+  \[
+  B_N=(N+1)H_N-N \sim N\ln N.
+  \]
+  \item Comparaciones y swaps (deterministas):
+  \[
+  \#\text{comparaciones}=\frac{N(N-1)}{2},\quad \#\text{intercambios}=N-1.
+  \]
+\end{itemize}
+
+\begin{alertblock}{Lectura algorítmica}
+Selection sort es $\Theta(N^2)$ por comparaciones, pero su contador ``extra'' depende de records ($\sim N\ln N$).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Shellsort (2,1) y permutaciones 2-ordenadas}
+\small
+\begin{block}{2-ordenada}
+Una permutación es \textbf{2-ordenada} si resulta de entrelazar dos subsecuencias ya ordenadas (posiciones pares e impares).
+\end{block}
+
+\begin{itemize}
+  \item Enumeración (longitud $2N$): número de 2-ordenadas $\binom{2N}{N}$.
+  \item Inversiones promedio en 2-ordenadas (tamaño $2N$):
+  \[
+  \mathbb{E}[\mathrm{inv}] \sim c\,(2N)^{3/2}
+  \quad \text{(con } c=\sqrt{\pi/128}\text{)}.
+  \]
+  \item Implicación: en shellsort con incrementos (2,1),
+  \[
+  \mathbb{E}[\text{comparaciones}] = \frac{N^2}{8}+c\,N^{3/2}+O(N),
+  \]
+  mejor que insertion sort promedio.
+\end{itemize}
+
+\begin{alertblock}{Punto crítico}
+Para secuencias de incrementos prácticas, el análisis promedio general de shellsort es notoriamente difícil.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Bubble sort y máximo en la tabla de inversiones}
+\small
+\begin{itemize}
+  \item Bubble sort: cada intercambio adyacente elimina exactamente \textbf{una inversión}.
+  \[
+  \#\text{intercambios}=\mathrm{inv}(p).
+  \]
+  \item \textbf{Número de pasadas} = \textbf{máximo} valor en la tabla de inversiones.
+\end{itemize}
+
+\begin{block}{Resultado promedio (parámetro extremal)}
+Si $M_N=\max\{q_1,\dots,q_N\}$, entonces
+\[
+\mathbb{E}[M_N]\sim N-\sqrt{\frac{\pi N}{2}}.
+\]
+\end{block}
+
+\begin{itemize}
+  \item Comparaciones promedio: $\sim N^2/2$ (término líder).
+  \item Movimientos promedio: $\sim N^2/2$ (porque $\mathbb{E}[\mathrm{inv}]\sim N^2/4$ y cada inversión se elimina por un swap).
+\end{itemize}
+\end{frame}
+
+% =========================================================
+\section{Permutación in situ y ciclos}
+% =========================================================
+
+\begin{frame}{Permutación in situ: costo en ciclos}
+\small
+Objetivo: aplicar un reordenamiento $p$ a un arreglo \textbf{sin memoria extra} (o mínima), explotando la descomposición en ciclos.
+
+\begin{block}{Idea (por ciclos)}
+\small
+\begin{itemize}
+  \item Cada ciclo de longitud $t>1$ se rota moviendo cada elemento \textbf{a lo sumo una vez}.
+  \item Se ``marca'' progreso haciendo que $p[i]\leftarrow i$ cuando la posición queda fija.
+\end{itemize}
+\end{block}
+
+\begin{itemize}
+  \item \#movimientos de datos = $N - (\#\text{ciclos de longitud }1)$.
+  \item En permutación aleatoria: $\mathbb{E}[\#\text{ciclos}]=H_N$ y
+  \[
+  \mathbb{E}[\#\text{ciclos de longitud }1]=1.
+  \]
+  \item Lectura: típicamente se mueven $\approx N-1$ elementos y el overhead de control escala con $H_N$.
+\end{itemize}
+\end{frame}
+
+% =========================
+% Sección: Ejemplo aplicativo
+% (Ejercicio basado en el Cap. 7: Foata’s representation)
+% =========================
+
+\section{Ejemplo aplicativo}
+\subsection{Foata: de permutación a representación canónica (y viceversa)}
+
+\begin{frame}{Ejemplo aplicativo: Representación de Foata (Ej. 7.8)}
+\small
+\begin{block}{Enunciado (paráfrasis del ejercicio)}
+Diseñar e implementar un procedimiento que:
+\begin{itemize}
+  \item dado $p$ en notación de una línea ($p_i=p(i)$), calcule la \textbf{representación de Foata};
+  \item dada la representación de Foata, reconstruya la permutación original.
+\end{itemize}
+\end{block}
+
+\begin{block}{Idea central del capítulo}
+\small
+\begin{itemize}
+  \item Una permutación es un \textbf{conjunto de ciclos}.
+  \item Si cada ciclo se escribe iniciando por su \textbf{mínimo} (líder) y los ciclos se ordenan por líderes en \textbf{orden decreciente}, entonces
+  las \textbf{marcas de ciclo} se recuperan con los \textbf{mínimos de izquierda a derecha} del texto resultante.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Definiciones operativas}
+\small
+Sea $p$ una permutación de $\{1,\dots,N\}$ vista como función $i\mapsto p(i)$.
+\begin{description}
+  \item[Ciclo] Secuencia $(i_1\,i_2\,\dots\,i_t)$ con $p(i_1)=i_2,\dots,p(i_t)=i_1$.
+  \item[Líder] $L(C)=\min\{i_1,\dots,i_t\}$.
+  \item[Forma canónica] Rotar cada ciclo para empezar en su líder y ordenar ciclos por líder decreciente.
+  \item[Representación de Foata] Concatenación de los ciclos canónicos \emph{sin paréntesis}.
+  \item[Mínimo izq.-der.] En una secuencia $w_1,\dots,w_N$, posición $k$ tal que
+  $w_k < \min\{w_1,\dots,w_{k-1}\}$.
+\end{description}
+\end{frame}
+
+\begin{frame}{Algoritmo: Foata-Encode (permutación $\to$ palabra)}
+\begin{block}{Algoritmo: \textsc{FoataEncode}$(p)$}
+\small
+\textbf{Entrada:} permutación $p[1..N]$ en notación de una línea.\\
+\textbf{Salida:} palabra $w$ (representación de Foata).
+\vspace{2mm}
+\begin{enumerate}
+  \item Marcar todos los índices como \texttt{no visitados}. Inicializar lista \texttt{Ciclos} vacía.
+  \item Para $i=1$ hasta $N$:
+  \begin{enumerate}
+    \item Si $i$ ya fue visitado, continuar.
+    \item Construir el ciclo $C$ siguiendo $i \to p(i) \to p(p(i)) \to \cdots$ hasta volver a $i$,
+          marcando visitados.
+    \item Rotar $C$ para que empiece en su líder $L(C)=\min(C)$.
+    \item Añadir $C$ a \texttt{Ciclos}.
+  \end{enumerate}
+  \item Ordenar \texttt{Ciclos} por líder en \textbf{orden decreciente}.
+  \item Concatenar los ciclos (en ese orden) para formar la palabra $w$.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Algoritmo: Foata-Decode (palabra $\to$ permutación)}
+\begin{block}{Algoritmo: \textsc{FoataDecode}$(w)$}
+\small
+\textbf{Entrada:} palabra $w[1..N]$ (representación de Foata).\\
+\textbf{Salida:} permutación $p[1..N]$.
+\vspace{2mm}
+\begin{enumerate}
+  \item Encontrar las posiciones $k$ donde $w_k$ es un \textbf{mínimo de izquierda a derecha}.
+        Esas posiciones inician ciclos.
+  \item Particionar $w$ en bloques consecutivos $B_1,B_2,\dots,B_m$ usando esos cortes.
+  \item Para cada bloque $B=(b_1,b_2,\dots,b_t)$, interpretar el ciclo $(b_1\,b_2\,\dots\,b_t)$ y asignar:
+  \[
+  p[b_1]=b_2,\ \ p[b_2]=b_3,\ \ \dots,\ \ p[b_{t-1}]=b_t,\ \ p[b_t]=b_1.
+  \]
+  \item Devolver $p$.
+\end{enumerate}
+\end{block}
+\break
+\begin{alertblock}{Por qué funciona}
+En la forma canónica, cada nuevo mínimo izq.-der. necesariamente es un líder y marca el inicio de un nuevo ciclo.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Ejemplo numérico (del capítulo)}
+\small
+\begin{block}{Permutación (notación de una línea)}
+\[
+p=(9,14,4,1,12,2,10,13,5,6,11,3,8,15,7).
+\]
+\end{block}
+
+\begin{block}{Ciclos y forma canónica}
+\small
+Ciclos (una descomposición):
+\[
+(1\,9\,5\,12\,3\,4),\ (2\,14\,15\,7\,10\,6),\ (8\,13),\ (11).
+\]
+Forma canónica (líder primero, líderes en orden decreciente):
+\[
+(11)\ (8\,13)\ (2\,14\,15\,7\,10\,6)\ (1\,9\,5\,12\,3\,4).
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo numérico: palabra de Foata y reconstrucción}
+\small
+\begin{block}{Representación de Foata (concatenación sin paréntesis)}
+\[
+w = 11,\ 8,\ 13,\ 2,\ 14,\ 15,\ 7,\ 10,\ 6,\ 1,\ 9,\ 5,\ 12,\ 3,\ 4.
+\]
+\end{block}
+
+\begin{block}{Cortes por mínimos izq.-der.}
+\small
+Los mínimos izq.-der. en $w$ son: $11$, luego $8$, luego $2$, luego $1$.
+Por tanto, los bloques (ciclos) son:
+\[
+(11)\ |\ (8,13)\ |\ (2,14,15,7,10,6)\ |\ (1,9,5,12,3,4),
+\]
+y \textsc{FoataDecode} reconstruye exactamente $p$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Complejidad (paso a paso)}
+\small
+\begin{block}{\textsc{FoataEncode}}
+\small
+\begin{itemize}
+  \item Construcción de ciclos con marcación: cada elemento se visita una vez $\Rightarrow O(N)$.
+  \item Rotación al líder: costo total $O(N)$ (sumando longitudes de ciclos).
+  \item Ordenamiento de ciclos por líder:
+  \begin{itemize}
+    \item Implementación directa con \texttt{sort}: $O(m\log m)$, con $m\le N$.
+    \item Alternativa lineal (bucket por líder $1..N$): $O(N)$.
+  \end{itemize}
+\end{itemize}
+\end{block}
+
+\begin{block}{\textsc{FoataDecode}}
+\small
+\begin{itemize}
+  \item Cálculo de mínimos izq.-der. y partición: $O(N)$.
+  \item Reconstrucción de $p$ enlazando dentro de cada bloque: $O(N)$.
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+% =========================================================
+\section{Conclusiones y trabajo futuro}
+% =========================================================
+
+\begin{frame}{Conclusiones y líneas futuras}
+\scriptsize
+\begin{itemize}
+  \item Las permutaciones ofrecen un puente directo entre \textbf{combinatoria} y \textbf{análisis promedio} de algoritmos:
+  \begin{itemize}
+    \item Inversiones $\rightarrow$ insertion/bubble sort.
+    \item Records (mínimos izq.-der.) $\rightarrow$ selection sort.
+    \item Estructura de ciclos $\rightarrow$ permutación in situ.
+    \item HOT/BST $\rightarrow$ estadísticas locales (picos/valles) y estructuras de prioridad/búsqueda.
+  \end{itemize}
+  \item Las \textbf{CGFs} permiten obtener promedios resolviendo ecuaciones funcionales/diferenciales de manera sistemática.
+  \item Parámetros \textbf{extremales} (máximos/mínimos) son mucho más delicados:
+  \begin{itemize}
+    \item Longitud del ciclo más largo $\sim \lambda N$ con $\lambda \approx 0.62433$ (resultado clásico).
+    \item La comprensión fina de extremos requiere herramientas asintóticas avanzadas.
+  \end{itemize}
+  \item Trabajo futuro:
+  \begin{itemize}
+    \item Profundizar en leyes límite (normalidad) para parámetros tipo suma.
+    \item Estudiar incrementos prácticos de shellsort (problema promedio difícil y de interés aplicado).
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

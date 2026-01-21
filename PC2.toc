@@ -1,0 +1,10 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{Motivación y conceptos base}{2}{0}{1}
+\beamer@sectionintoc {2}{Ejemplo y representaciones}{5}{0}{2}
+\beamer@sectionintoc {3}{Enumeración con funciones generadoras (EGF)}{12}{0}{3}
+\beamer@sectionintoc {4}{Parámetros promedio con CGFs/BGFs}{18}{0}{4}
+\beamer@sectionintoc {5}{Algoritmos y análisis (promedio)}{23}{0}{5}
+\beamer@sectionintoc {6}{Permutación in situ y ciclos}{28}{0}{6}
+\beamer@sectionintoc {7}{Ejemplo aplicativo}{30}{0}{7}
+\beamer@subsectionintoc {7}{1}{Foata: de permutación a representación canónica (y viceversa)}{31}{0}{7}
+\beamer@sectionintoc {8}{Conclusiones y trabajo futuro}{39}{0}{8}
