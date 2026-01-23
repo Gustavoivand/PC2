@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1768962260.0756 "d:/02.Estudios/1.UNI/CC371 ADA/verano/PC2/PC2.tex" "PC2.pdf" "PC2" 1768962263.57327 0
+["pdflatex"] 1769181015.69037 "d:/02.Estudios/1.UNI/CC371 ADA/verano/PC2/PC2.tex" "PC2.pdf" "PC2" 1769181019.19561 0
   "C:/Users/gusta/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1762705164 83665 e74152440a79c80045ec5ef3cd1f6917 ""
   "C:/Users/gusta/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1748304387 13159325 e3e11ae577b754d0485670f6f7c968ab ""
   "C:/Users/gusta/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -270,12 +270,12 @@
   "C:/Users/gusta/AppData/Local/Programs/MiKTeX/tex/latex/upquote/upquote.sty" 1335534756 1088 517e01cde97c1c0baf72e69d43aa5a2e ""
   "C:/Users/gusta/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/gusta/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "PC2.aux" 1768962263 9323 d0d7b93f57c87d4adb5f2a5fbb70a6e7 "pdflatex"
-  "PC2.nav" 1768962263 6115 2489ffc91b8ac1a63879203358cb0196 "pdflatex"
-  "PC2.out" 1768962263 2019 f1d6d579cb31b242bb757429af7bed68 "pdflatex"
-  "PC2.tex" 1768962255 24068 d18149b87d0df24ebef76a7d6305c722 ""
-  "PC2.toc" 1768962263 672 92d3876fa073cae9a1bd3ea392c43fa8 "pdflatex"
-  "d:/02.Estudios/1.UNI/CC371 ADA/verano/PC2/PC2.tex" 1768962255 24068 d18149b87d0df24ebef76a7d6305c722 ""
+  "PC2.aux" 1769181018 9323 251073a917d42c74ead5a3b769373d8d "pdflatex"
+  "PC2.nav" 1769181018 6115 2489ffc91b8ac1a63879203358cb0196 "pdflatex"
+  "PC2.out" 1769181018 2019 f1d6d579cb31b242bb757429af7bed68 "pdflatex"
+  "PC2.tex" 1769181015 24076 633f514052a97fbb506e4ada14755093 ""
+  "PC2.toc" 1769181018 672 92d3876fa073cae9a1bd3ea392c43fa8 "pdflatex"
+  "d:/02.Estudios/1.UNI/CC371 ADA/verano/PC2/PC2.tex" 1769181015 24076 633f514052a97fbb506e4ada14755093 ""
   "imagenes/7.3.1.png" 1768960023 37329 3c7ccc7c01f3f866b8a7cf68abf1331f ""
   "imagenes/7.3.2.png" 1768960127 63273 f6c50a868df8c9d32b1492ff479b490e ""
   "imagenes/7.3.3.png" 1768960154 63863 4f2be237496758bf63e9411b80df0f94 ""
